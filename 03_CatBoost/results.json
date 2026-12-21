@@ -1,0 +1,35 @@
+{
+  "model": "CatBoost",
+  "rank": 3,
+  "created_at": "2026-12-21T11:33:00",
+  "source_table": "T1_skill_learning_cleaned_final2.xlsx",
+  "rows": 5045,
+  "task": "二分類：E.coli 是否高濃度 (y_target_high, 1=高 0=不高)",
+  "input_features_X": [
+    "X_pH",
+    "X_water_temp_C",
+    "X_turbidity_NTU",
+    "X_conductivity_uScm",
+    "X_nitrate_NO3_mgL",
+    "X_sulfate_SO4_mgL",
+    "X_chloride_Cl_mgL"
+  ],
+  "honest_cv_auc_groupkfold_by_station": 0.8758,
+  "cv_auc_std": 0.0181,
+  "cv_accuracy": 0.84,
+  "cv_f1": 0.5981,
+  "validation": "5-fold GroupKFold，按 group_station 分組；AUC 係未見過測站嘅成績，唔係訓練集分數",
+  "model_params": {
+    "iterations": 300,
+    "learning_rate": 0.06,
+    "depth": 4,
+    "random_seed": 0,
+    "verbose": false
+  },
+  "files_in_folder": [
+    "model.pkl",
+    "說明書.md",
+    "database.csv",
+    "results.json"
+  ]
+}

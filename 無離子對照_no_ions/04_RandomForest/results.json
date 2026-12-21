@@ -1,0 +1,54 @@
+{
+  "model": "Random Forest",
+  "variant": "無離子版 (4 X)",
+  "created_at": "2026-12-21T11:36:19",
+  "source_table": "T1_skill_learning_cleaned_final2.xlsx",
+  "rows": 5045,
+  "task": "二分類：E.coli 是否高濃度 (y_target_high, 1=高 0=不高)",
+  "input_features_X": [
+    "X_pH",
+    "X_water_temp_C",
+    "X_turbidity_NTU",
+    "X_conductivity_uScm"
+  ],
+  "removed_ion_features": [
+    "X_nitrate_NO3_mgL",
+    "X_sulfate_SO4_mgL",
+    "X_chloride_Cl_mgL"
+  ],
+  "honest_cv_auc_groupkfold_by_station": 0.8144,
+  "cv_auc_std": 0.0212,
+  "cv_accuracy": 0.8093,
+  "cv_f1": 0.5016,
+  "with_ions_auc_7X": 0.8753,
+  "auc_delta_no_ions_minus_with_ions": -0.0609,
+  "delta_meaning": "負值＝去掉離子後 AUC 下降，即離子對預測有貢獻；接近 0＝離子幾乎無貢獻",
+  "validation": "5-fold GroupKFold，按 group_station 分組，與有離子版用同一套分折",
+  "model_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 0,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "files_in_folder": [
+    "model.pkl",
+    "說明書.md",
+    "database.csv",
+    "results.json"
+  ]
+}

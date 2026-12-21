@@ -1,0 +1,51 @@
+{
+  "model": "HistGradientBoosting",
+  "rank": 5,
+  "created_at": "2026-12-21T11:33:00",
+  "source_table": "T1_skill_learning_cleaned_final2.xlsx",
+  "rows": 5045,
+  "task": "二分類：E.coli 是否高濃度 (y_target_high, 1=高 0=不高)",
+  "input_features_X": [
+    "X_pH",
+    "X_water_temp_C",
+    "X_turbidity_NTU",
+    "X_conductivity_uScm",
+    "X_nitrate_NO3_mgL",
+    "X_sulfate_SO4_mgL",
+    "X_chloride_Cl_mgL"
+  ],
+  "honest_cv_auc_groupkfold_by_station": 0.8724,
+  "cv_auc_std": 0.0167,
+  "cv_accuracy": 0.8331,
+  "cv_f1": 0.6104,
+  "validation": "5-fold GroupKFold，按 group_station 分組；AUC 係未見過測站嘅成績，唔係訓練集分數",
+  "model_params": {
+    "categorical_features": "from_dtype",
+    "class_weight": null,
+    "early_stopping": "auto",
+    "interaction_cst": null,
+    "l2_regularization": 0.0,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 200,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 0,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "files_in_folder": [
+    "model.pkl",
+    "說明書.md",
+    "database.csv",
+    "results.json"
+  ]
+}
